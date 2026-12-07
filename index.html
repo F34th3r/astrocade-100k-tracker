@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrocade $100K Creator Contest — Live Tracker</title>
+<style>
+:root{--bg:#0b0d14;--panel:#141824;--panel2:#1b2030;--line:#262c3f;--text:#e8ebf5;--mute:#8a92ab;--acc:#7c5cff;--acc2:#21d4a3;--gold:#ffcc4d;--silver:#c9d1e0;--bronze:#e0995e;--red:#ff6b81}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1f63 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#0f3d3a 0,transparent 55%),var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 22px 60px}
+header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+h1{margin:0;font-size:30px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,#a48bff,#21d4a3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--mute);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 0 #21d4a380;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #21d4a300}100%{box-shadow:0 0 0 0 #21d4a300}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-size:26px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{color:var(--mute);font-size:12px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:18px}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card h2 small{color:var(--mute);font-weight:400}
+.prizes{display:flex;flex-direction:column;gap:8px}
+.prize{display:flex;align-items:center;gap:10px;background:var(--panel2);border-radius:10px;padding:8px 10px}
+.prize b{width:72px;font-variant-numeric:tabular-nums}
+.prize .who{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prize .sc{color:var(--mute);font-variant-numeric:tabular-nums}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+input,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit}
+input{min-width:240px}
+.tabs{display:flex;gap:6px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+table{width:100%;border-collapse:collapse}
+th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:8px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td{padding:9px 8px;border-bottom:1px solid #1d2233;vertical-align:middle}
+tr.row:hover{background:#1a1f2e;cursor:pointer}
+.rank{font-weight:800;width:40px;text-align:center}
+.r1{color:var(--gold)}.r2{color:var(--silver)}.r3{color:var(--bronze)}.r4,.r5{color:#b6a2ff}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:#262c3f;object-fit:cover;flex:none}
+.nm b{display:block}.nm small{color:var(--mute)}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:#2a2f45;color:var(--mute);margin-left:6px}
+.tag.vet{background:#3b2a12;color:#ffcc4d}.tag.warn{background:#3a1c24;color:var(--red)}
+.up{color:var(--acc2)}.zero{color:var(--mute)}
+.soc{display:flex;gap:5px;flex-wrap:wrap}
+.soc a{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;border-radius:7px;background:#232941;font-size:11px;font-weight:700;text-decoration:none;color:#cfd5ea}
+.soc a:hover{background:var(--acc)}
+.soc .none{color:#4d5570;font-size:12px}
+.bar{height:6px;background:#232941;border-radius:6px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.detail td{background:#10131d;padding:14px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.g{background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.g img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#232941;max-height:170px}
+.g .t{padding:8px 10px 2px;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .m{padding:0 10px 9px;color:var(--mute);font-size:12px;display:flex;gap:8px;flex-wrap:wrap}
+.g.old{opacity:.55}
+svg text{fill:var(--mute);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.foot{color:var(--mute);font-size:12px;margin-top:20px;line-height:1.6}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1><span>Astrocade $100K</span> Creator Contest</h1>
+    <div class="sub">25 creators · build Nov 30 – Dec 20 · plays & views count through Dec 27 · 1 pt per validated play + 1 pt per video view</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="pill"><span class="dot"></span><span id="upd">loading…</span></span>
+    <span class="pill" id="cd"></span>
+  </div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid2">
+  <div class="card"><h2>Score race <small>contest game plays, top 8</small></h2><div id="chart"></div><div class="legend" id="legend"></div></div>
+  <div class="card"><h2>Prize line <small>if it ended now</small></h2><div class="prizes" id="prizes"></div></div>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <div class="tabs"><button class="tab on" data-v="creators">Creators</button><button class="tab" data-v="games">All games</button></div>
+    <input id="q" placeholder="Search creator, game, handle…">
+    
+  </div>
+  <div id="view"></div>
+</div>
+
+<div class="foot" id="foot"></div>
+</div>
+
+<script>
+const PRIZES=[50000,20000,15000,7500,7500];
+const COLORS=['#a48bff','#21d4a3','#ffcc4d','#ff6b81','#4dc3ff','#ff9f43','#c56cf0','#7bed9f'];
+const SOC={x:'X',twitter:'X',tiktok:'TT',youtube:'YT',instagram:'IG',threads:'TH',linkedin:'in',github:'GH',twitch:'TW',discord:'DC',website:'WEB',linktree:'LT',reddit:'RD'};
+let D=null, view='creators', sortKey='score', sortDir=-1, gSort='plays', open=new Set();
+const fmt=n=>n==null?'—':n>=1e6?(n/1e6).toFixed(n>=1e7?1:2)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':n.toLocaleString();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=ts=>{const s=Date.now()/1000-ts;return s<90?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'};
+const date=ts=>ts?new Date(ts*1000).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'—';
+
+function load(){ // re-inject data script so file:// works without fetch
+  const s=document.createElement('script'); s.src='data/dashboard.js?t='+Date.now();
+  s.onload=()=>{D=window.DASH; render(); s.remove()}; s.onerror=()=>s.remove(); document.body.appendChild(s);
+}
+function socials(c){
+  const l=(c.socials||[]).filter(s=>s.url);
+  if(!l.length) return '<span class="none">not found yet</span>';
+  return l.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.platform)} ${esc(s.handle||'')}${s.followers?' · '+fmt(s.followers)+' followers':''} (${esc(s.confidence||'')})">${SOC[(s.platform||'').toLowerCase()]||esc((s.platform||'?').slice(0,3))}</a>`).join('');
+}
+function kpis(){
+  const C=D.creators, act=C.filter(c=>c.username);
+  const tp=C.reduce((a,c)=>a+c.contestPlays,0), tg=C.reduce((a,c)=>a+c.contestGames,0), d24=C.reduce((a,c)=>a+(c.d24||0),0);
+  const lead=C[0]; const withSoc=C.filter(c=>(c.socials||[]).length).length;
+  const end=D.contest.buildEnd*1000, now=Date.now();
+  document.getElementById('kpis').innerHTML=[
+    ['Contest plays',fmt(tp),`${fmt(d24)} in last 24h`],
+    ['Contest games',tg,`${D.creators.reduce((a,c)=>a+c.games.length,0)} games tracked total`],
+    ['Creators tracked',act.length+' / 25',`${25-act.length} usernames unresolved`],
+    ['Leader',esc(lead.name||lead.username),fmt(lead.score)+' pts'],
+    ['Socials found',C.reduce((a,c)=>a+(c.socials||[]).length,0),withSoc+' / 25 creators covered'],
+    ['Video views',fmt(C.reduce((a,c)=>a+(c.videoViews||0),0)),C.reduce((a,c)=>a+(c.videoCount||0),0)+' contest videos logged'],
+    ['Days left to build',Math.max(0,Math.ceil((end-now)/864e5)),'counting ends Dec 27'],
+  ].map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  document.getElementById('upd').textContent='updated '+ago(D.updated)+' · auto-refresh';
+  const left=end-now; document.getElementById('cd').textContent=left>0?`⏳ ${Math.floor(left/864e5)}d ${Math.floor(left%864e5/36e5)}h until Dec 20 cutoff`:'Build window closed';
+}
+function prizes(){
+  document.getElementById('prizes').innerHTML=PRIZES.map((p,i)=>{const c=D.creators[i];return `<div class="prize"><span class="rank r${i+1}">#${i+1}</span><b>$${p.toLocaleString()}</b><span class="who"><a href="creator.html?u=${encodeURIComponent(c?.username||c?.name||'')}" style="text-decoration:none">${esc(c?.name||'')}</a> <small style="color:var(--mute)">@${esc(c?.username||'')}</small></span><span class="sc">${fmt(c?.score)}</span></div>`}).join('')
+   + (D.creators[5]?`<div class="sub" style="font-size:12px">#6 ${esc(D.creators[5].name)} is ${fmt(D.creators[4].score-D.creators[5].score)} pts from the money.</div>`:'');
+}
+function chart(){
+  const S=D.series.filter(s=>Object.keys(s.scores).length), el=document.getElementById('chart');
+  const top=D.creators.slice(0,8).map(c=>c.username);
+  if(S.length<2){el.innerHTML=`<div class="sub" style="padding:30px 0">Score history builds up with each refresh (${S.length} snapshot so far). Chart appears after the next refresh.</div>`;document.getElementById('legend').innerHTML='';return}
+  const W=760,H=240,P=36, t0=S[0].ts,t1=S[S.length-1].ts||t0+1;
+  const max=Math.max(1,...S.flatMap(s=>top.map(u=>s.scores[u]||0)));
+  const x=t=>P+(W-P-10)*(t-t0)/Math.max(1,t1-t0), y=v=>H-24-(H-40)*Math.sqrt(v/max);
+  let g=''; for(let i=0;i<=4;i++){const v=max*(i/4)**2;g+=`<line x1="${P}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#232941"/><text x="${P-6}" y="${y(v)+4}" text-anchor="end">${fmt(Math.round(v))}</text>`}
+  g+=`<text x="${P}" y="${H-6}">${new Date(t0*1000).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit'})}</text><text x="${W-10}" y="${H-6}" text-anchor="end">${new Date(t1*1000).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit'})}</text>`;
+  top.forEach((u,i)=>{g+=`<polyline fill="none" stroke="${COLORS[i]}" stroke-width="2.2" points="${S.map(s=>x(s.ts)+','+y(s.scores[u]||0)).join(' ')}"/>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+  document.getElementById('legend').innerHTML=top.map((u,i)=>`<span><i style="background:${COLORS[i]}"></i>${esc(u)}</span>`).join('');
+}
+function creatorsView(){
+  const q=document.getElementById('q').value.toLowerCase(), oc=true;
+  let C=D.creators.filter(c=>!q||[c.name,c.username,...(c.games||[]).map(g=>g.title),...(c.socials||[]).map(s=>s.handle)].join(' ').toLowerCase().includes(q));
+  C=[...C].sort((a,b)=>sortDir*((a[sortKey]??-1)>(b[sortKey]??-1)?1:(a[sortKey]??-1)<(b[sortKey]??-1)?-1:0));
+  const max=Math.max(1,...D.creators.map(c=>c.score));
+  const th=(k,l,n)=>`<th class="${n?'num':''}" data-k="${k}">${l}${sortKey===k?(sortDir<0?' ▾':' ▴'):''}</th>`;
+  let h=`<table><thead><tr>${th('rank','#')}<th>Creator</th>${th('score','Score',1)}<th></th>${th('contestPlays','Contest plays',1)}${th('d24','24h',1)}${th('videoViews','Video views',1)}${th('contestGames','Games',1)}${th('contestLikes','Likes',1)}${th('totalPlays','Lifetime plays',1)}${th('followers','Followers',1)}<th>Socials</th></tr></thead><tbody>`;
+  for(const c of C){
+    const vet=(c.totalPlays||0)>1e6;
+    h+=`<tr class="row" data-u="${esc(c.username||c.name)}"><td class="rank r${c.rank}">${c.rank}</td>
+    <td><div class="who">${c.avatar?`<img class="av" src="${esc(c.avatar)}" loading="lazy">`:'<span class="av"></span>'}<div class="nm"><b><a href="creator.html?u=${encodeURIComponent(c.username||c.name)}" style="text-decoration:none">${esc(c.name)}</a>${vet?'<span class="tag vet">veteran</span>':''}${!c.username?'<span class="tag warn">username ?</span>':''}${c.username&&!c.games.length?'<span class="tag warn">no games</span>':''}</b><small>${c.username?`<a href="${esc(c.profile)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">@${esc(c.username)}</a>`:esc(c.notes||'')}</small></div></div></td>
+    <td class="num"><b>${fmt(c.score)}</b></td><td><div class="bar"><i style="width:${100*c.score/max}%"></i></div></td>
+    <td class="num">${fmt(c.contestPlays)}</td><td class="num ${c.d24>0?'up':'zero'}">${c.d24>0?'+'+fmt(c.d24):'—'}</td>
+    <td class="num">${c.videoViews?fmt(c.videoViews):'<span class="zero">—</span>'}</td><td class="num">${c.contestGames}</td><td class="num">${fmt(c.contestLikes)}</td><td class="num">${fmt(c.totalPlays)}</td><td class="num">${fmt(c.followers)}</td>
+    <td><div class="soc">${socials(c)}</div></td></tr>`;
+    if(open.has(c.username||c.name)){
+      const G=c.games.filter(g=>!oc||g.contest);
+      const posts=(c.contest_posts||[]);
+      h+=`<tr class="detail"><td colspan="11">${G.length?`<div class="games">${G.map(gameCard).join('')}</div>`:'<div class="sub">No games in this filter.</div>'}
+      ${posts.length?`<div style="margin-top:12px"><b>Contest videos</b><ul>${posts.map(p=>`<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.platform)} · ${esc(p.title||p.url)}</a> ${p.views?'· '+fmt(p.views)+' views':''} ${p.date?'· '+esc(p.date):''}</li>`).join('')}</ul></div>`:''}
+      ${c.notes?`<div class="sub" style="margin-top:8px">${esc(c.notes)}</div>`:''}</td></tr>`;
+    }
+  }
+  return h+'</tbody></table>';
+}
+function gameCard(g){
+  return `<a class="g ${g.contest?'':'old'}" href="${esc(g.url)}" target="_blank" rel="noopener"><img src="${esc((g.thumbnailUrl||'')+(g.thumbnailUrl?'?width=300&format=webp':''))}" loading="lazy" alt=""><div class="t" title="${esc(g.title)}">${esc(g.title)}</div>
+  <div class="m"><span>▶ ${fmt(g.plays)}</span>${g.d24>0?`<span class="up">+${fmt(g.d24)}/24h</span>`:''}<span>♥ ${fmt(g.likeCount??g.likes)}</span><span>↗ ${fmt(g.shares)}</span><span>${date(g.firstPublishedTimestamp||g.createdAt)}</span></div></a>`;
+}
+function gamesView(){
+  const q=document.getElementById('q').value.toLowerCase(), oc=true;
+  let G=D.creators.flatMap(c=>c.games.map(g=>({...g,creator:c.name,user:c.username})));
+  G=G.filter(g=>(!oc||g.contest)&&(!q||(g.title+' '+g.user+' '+g.creator).toLowerCase().includes(q)));
+  const val=g=>gSort==='pub'?(g.firstPublishedTimestamp||g.createdAt||0):gSort==='likes'?(g.likeCount??g.likes??0):(g[gSort]??0);
+  G.sort((a,b)=>val(b)-val(a));
+  const th=(k,l)=>`<th class="num" data-g="${k}">${l}${gSort===k?' ▾':''}</th>`;
+  return `<table><thead><tr><th>#</th><th>Game</th><th>Creator</th>${th('plays','Plays')}${th('d24','24h')}${th('likes','Likes')}${th('shares','Shares')}${th('pub','Published')}</tr></thead><tbody>${G.map((g,i)=>`<tr><td class="rank">${i+1}</td><td><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a>${g.isRemix?'<span class="tag">remix</span>':''}</td><td>${esc(g.creator)} <small style="color:var(--mute)">@${esc(g.user)}</small></td><td class="num">${fmt(g.plays)}</td><td class="num ${g.d24>0?'up':'zero'}">${g.d24>0?'+'+fmt(g.d24):'—'}</td><td class="num">${fmt(g.likeCount??g.likes)}</td><td class="num">${fmt(g.shares)}</td><td class="num">${date(g.firstPublishedTimestamp||g.createdAt)}</td></tr>`).join('')}</tbody></table>`;
+}
+function render(){
+  if(!D) return; kpis(); prizes(); chart();
+  document.getElementById('view').innerHTML=view==='creators'?creatorsView():gamesView();
+  const r=D.research||{};
+  document.getElementById('foot').innerHTML=`Unofficial tracker. Plays scraped from public astrocade.com game pages; "contest" = first published on/after Nov 30 2026. Score = plays on contest games only. Only contest games and contest posts (about Astrocade, Nov 30 – Dec 20) are shown; post views are for info and do not count. Extra game data from the f34th3r/astrocade-stats collector${D.collector?' ('+esc(D.collector)+')':''}. Official results come from Astrocade's audit. ${r.note?esc(r.note):''}<br>Roster source: community list (github.com/hiquality-alt/astrocade) cross-checked against live Astrocade profiles.`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.tab'); if(t){view=t.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));render();return}
+  const th=e.target.closest('th[data-k]'); if(th){const k=th.dataset.k; sortDir=sortKey===k?-sortDir:(k==='rank'?1:-1); sortKey=k; render(); return}
+  const tg=e.target.closest('th[data-g]'); if(tg){gSort=tg.dataset.g;render();return}
+  const row=e.target.closest('tr.row'); if(row&&!e.target.closest('a')){location.href='creator.html?u='+encodeURIComponent(row.dataset.u)}
+});
+document.getElementById('q').addEventListener('input',render);
+
+load(); setInterval(load,60000);
+</script>
+</body>
+</html>
