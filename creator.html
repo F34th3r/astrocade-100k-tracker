@@ -140,7 +140,7 @@ function render(){
   <div class="card"><h2>All socials <small>${(c.socials||[]).length} found</small></h2>${socials(c)}</div></div>
   <div class="card"><h2>Contest games <small>${c.contestGames} published Nov 30 – Dec 20</small>
     <span class="toolbar">    <select id="sb">${[['plays','Most plays'],['d24','Hot (24h)'],['likeCount','Most likes'],['shares','Most shares'],['commentsCount','Most comments'],['pub','Newest'],['title','A–Z']].map(([k,l])=>`<option value="${k}" ${k===sortBy?'selected':''}>${l}</option>`).join('')}</select></span></h2>${games(c)}</div>
-  <div class="card"><h2>Contest posts <small>only Astrocade posts from Nov 30 – Dec 20 · views shown for info, not scored</small></h2>${videos(c)}</div>`;
+  <div class="card"><h2>Contest posts <small>only Astrocade posts from Nov 30 – Dec 20 · views count toward the score</small></h2>${videos(c)}</div>`;
   document.getElementById('sb').onchange=e=>{sortBy=e.target.value;render()};
   document.getElementById('foot').textContent=`Updated ${new Date(D.updated*1000).toLocaleString()} · auto-refreshes every minute · unofficial tracker`;
 }

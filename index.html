@@ -76,7 +76,7 @@ svg text{fill:var(--mute);font-size:11px}
 <header>
   <div>
     <h1><span>Astrocade $100K</span> Creator Contest</h1>
-    <div class="sub">25 creators · build Nov 30 – Dec 20 · plays count through Dec 27 · score = plays on contest games</div>
+    <div class="sub">25 creators · build Nov 30 – Dec 20 · plays count through Dec 27 · score = contest game plays + contest post views</div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <span class="pill"><span class="dot"></span><span id="upd">loading…</span></span>
@@ -87,7 +87,7 @@ svg text{fill:var(--mute);font-size:11px}
 <div class="kpis" id="kpis"></div>
 
 <div class="grid2">
-  <div class="card"><h2>Score race <small>contest game plays, top 8</small></h2><div id="chart"></div><div class="legend" id="legend"></div></div>
+  <div class="card"><h2>Score race <small>contest plays + contest post views, top 8</small></h2><div id="chart"></div><div class="legend" id="legend"></div></div>
   <div class="card"><h2>Prize line <small>if it ended now</small></h2><div class="prizes" id="prizes"></div></div>
 </div>
 
@@ -198,7 +198,7 @@ function render(){
   if(!D) return; kpis(); prizes(); chart();
   document.getElementById('view').innerHTML=view==='creators'?creatorsView():gamesView();
   const r=D.research||{};
-  document.getElementById('foot').innerHTML=`Unofficial tracker. Plays scraped from public astrocade.com game pages; "contest" = first published on/after Nov 30 2026. Score = plays on contest games only. Only contest games and contest posts (about Astrocade, Nov 30 – Dec 20) are shown; post views are for info and do not count. Extra game data from the f34th3r/astrocade-stats collector${D.collector?' ('+esc(D.collector)+')':''}. Official results come from Astrocade's audit. ${r.note?esc(r.note):''}<br>Roster source: community list (github.com/hiquality-alt/astrocade) cross-checked against live Astrocade profiles.`;
+  document.getElementById('foot').innerHTML=`Unofficial tracker. Plays scraped from public astrocade.com game pages; "contest" = first published on/after Nov 30 2026. Score = plays on contest games + views on contest posts (official rules: Play Points + View Points). Only contest games and contest posts (about Astrocade, Nov 30 – Dec 20) are shown. View counts are a lower bound: Instagram/X views are not readable without login. Extra game data from the f34th3r/astrocade-stats collector${D.collector?' ('+esc(D.collector)+')':''}. Official results come from Astrocade's audit. ${r.note?esc(r.note):''}<br>Roster source: community list (github.com/hiquality-alt/astrocade) cross-checked against live Astrocade profiles.`;
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('.tab'); if(t){view=t.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));render();return}
